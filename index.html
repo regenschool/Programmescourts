@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regen School — Piloter un projet sous contraintes planétaires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111810;--forest:#1E3A1A;--pine:#2B5227;--moss:#3D7A38;--sage:#7BAF74;--mist:#C8DEC4;--cream:#F4F1EB;--paper:#FAF9F6;--white:#FFFFFF;--gold:#9A7B2E;--gold-light:#C9A84C;--rule:#D6D0C4;--text:#2C2C28;--sub:#6B6860;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',monospace;--max:1200px;--pad:clamp(1.5rem,5vw,4rem);--section:clamp(5rem,10vw,9rem)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--paper);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+.display{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.02em}
+.display-xl{font-size:clamp(3.2rem,7vw,7rem)}
+.display-lg{font-size:clamp(2.4rem,4.5vw,4.5rem)}
+.display-md{font-size:clamp(1.8rem,3vw,2.8rem)}
+.label{font-family:var(--mono);font-size:.72rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--sub)}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,249,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);transition:all .3s ease}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 var(--pad);max-width:var(--max);margin:0 auto}
+.nav-logo{display:flex;flex-direction:column;gap:1px;text-decoration:none}
+.nav-logo-name{font-family:var(--serif);font-weight:500;font-size:1.1rem;color:var(--forest);letter-spacing:.04em}
+.nav-logo-sub{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.85rem;color:var(--text);text-decoration:none;letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:var(--pine)}
+.nav-cta{background:var(--forest)!important;color:var(--cream)!important;padding:.55rem 1.25rem;border-radius:2px;font-size:.82rem!important;letter-spacing:.06em;text-transform:uppercase}
+.nav-cta:hover{background:var(--pine)!important}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:68px;background:var(--forest);position:relative;overflow:hidden}
+.hero-texture{position:absolute;inset:0;background-image:radial-gradient(ellipse at 20% 80%,rgba(61,122,56,.35) 0%,transparent 55%),radial-gradient(ellipse at 80% 20%,rgba(43,82,39,.4) 0%,transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(30,58,26,.2) 0%,transparent 70%);pointer-events:none}
+.hero-grain{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");pointer-events:none}
+.hero-content{position:relative;z-index:2;padding:var(--section) var(--pad) 0;max-width:var(--max);margin:0 auto;width:100%}
+.hero-label{color:var(--mist);opacity:.8;margin-bottom:2rem}
+.hero-title{color:var(--cream);margin-bottom:2.5rem;max-width:16ch}
+.hero-title em{font-style:italic;color:var(--sage)}
+.hero-sub{color:rgba(200,222,196,.75);font-size:1.1rem;line-height:1.7;max-width:52ch;margin-bottom:3.5rem}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:5rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.6rem;background:var(--cream);color:var(--forest);padding:.9rem 2rem;font-family:var(--sans);font-size:.88rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .2s;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--white)}
+.btn-ghost{display:inline-flex;align-items:center;gap:.6rem;background:transparent;color:var(--mist);padding:.9rem 2rem;font-family:var(--sans);font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:1px solid rgba(200,222,196,.3);transition:all .2s;cursor:pointer}
+.btn-ghost:hover{border-color:var(--mist);color:var(--cream)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(200,222,196,.15);margin:0 calc(-1 * var(--pad));padding:0 var(--pad)}
+.hero-stat{padding:2rem 0;border-right:1px solid rgba(200,222,196,.15)}
+.hero-stat:last-child{border-right:none}
+.hero-stat:not(:first-child){padding-left:2rem}
+.stat-num{font-family:var(--serif);font-size:2.8rem;font-weight:300;color:var(--cream);line-height:1;display:block;margin-bottom:.4rem}
+.stat-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(200,222,196,.55)}
+#intro{background:var(--cream);padding:var(--section) var(--pad)}
+.intro-grid{display:grid;grid-template-columns:5fr 7fr;gap:6rem;align-items:start}
+.intro-aside{position:sticky;top:100px}
+.intro-aside-note{padding:1.25rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.intro-aside-note p{font-size:.85rem;color:var(--sub);line-height:1.6}
+.intro-body p{font-size:1.125rem;line-height:1.75;color:var(--text);margin-bottom:1.5rem}
+.intro-body p:first-child{font-family:var(--serif);font-size:1.5rem;font-weight:300;line-height:1.55;color:var(--forest)}
+.intro-body strong{font-weight:500;color:var(--ink)}
+.alt-names{margin-top:2.5rem;padding:1.5rem;background:var(--paper);border-left:2px solid var(--moss)}
+.alt-names ol{padding-left:1.2rem;margin-top:.5rem}
+.alt-names li{font-family:var(--serif);font-size:1.05rem;color:var(--forest);margin-bottom:.35rem;line-height:1.4}
+#public{background:var(--paper);padding:var(--section) var(--pad)}
+.section-header{display:grid;grid-template-columns:5fr 7fr;gap:4rem;margin-bottom:4rem}
+.profile-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5px;background:var(--rule);border:1.5px solid var(--rule)}
+.profile-card{background:var(--paper);padding:2.5rem 2rem;transition:background .2s}
+.profile-card:hover{background:var(--cream)}
+.profile-icon{width:36px;height:36px;margin-bottom:1.25rem;opacity:.6}
+.profile-card h3{font-family:var(--serif);font-size:1.3rem;font-weight:400;color:var(--forest);margin-bottom:.75rem}
+.profile-card p{font-size:.9rem;color:var(--sub);line-height:1.65}
+.prerequis{margin-top:3rem;padding:2rem;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.prereq-item h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-bottom:.6rem}
+.prereq-item p{font-size:.9rem;color:var(--text);line-height:1.6}
+#livrables{background:var(--forest);padding:var(--section) var(--pad);position:relative;overflow:hidden}
+.livrables-header{margin-bottom:4rem;position:relative;z-index:2}
+.livrables-header .label{color:var(--sage)}
+.livrables-header h2{color:var(--cream);margin-top:.75rem}
+.livrables-header p{color:rgba(200,222,196,.7);font-size:1rem;max-width:52ch;margin-top:1rem}
+.deliverable-list{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5px;background:rgba(200,222,196,.1);position:relative;z-index:2}
+.deliverable-item{background:rgba(30,58,26,.7);padding:2.5rem 1.75rem;border:1px solid rgba(200,222,196,.08);transition:background .2s}
+.deliverable-item:hover{background:rgba(43,82,39,.9)}
+.deliverable-num{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;color:var(--sage);margin-bottom:1.5rem;display:block}
+.deliverable-item h3{font-family:var(--serif);font-size:1.2rem;font-weight:400;color:var(--cream);margin-bottom:.75rem;line-height:1.3}
+.deliverable-item p{font-size:.82rem;color:rgba(200,222,196,.6);line-height:1.6}
+#programme{background:var(--paper);padding:var(--section) var(--pad)}
+.programme-intro{display:grid;grid-template-columns:5fr 7fr;gap:4rem;margin-bottom:5rem}
+.phase{display:grid;grid-template-columns:160px 1fr;gap:0;border-top:1px solid var(--rule);transition:background .2s}
+.phase:last-child{border-bottom:1px solid var(--rule)}
+.phase-meta{padding:2rem 1.5rem 2rem 0;border-right:1px solid var(--rule)}
+.phase-tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);display:block;margin-bottom:.5rem}
+.phase-weeks{font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--forest);line-height:1}
+.phase-body{padding:2rem 0 2rem 2rem}
+.phase-name{font-weight:500;font-size:.95rem;color:var(--forest);margin-bottom:.5rem}
+.phase-desc{font-size:.875rem;color:var(--sub);line-height:1.65;margin-bottom:.75rem}
+.phase-modules{display:flex;flex-wrap:wrap;gap:.4rem}
+.module-tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--moss);background:rgba(61,122,56,.08);padding:.25rem .6rem;border-radius:1px}
+#methode{background:var(--cream);padding:var(--section) var(--pad)}
+.methode-grid{display:grid;grid-template-columns:5fr 7fr;gap:6rem}
+.methode-principles{display:flex;flex-direction:column;gap:2.5rem;margin-top:1.5rem}
+.principle{padding-top:2rem;border-top:1px solid var(--rule)}
+.principle-num{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--sub);display:block;margin-bottom:.6rem}
+.principle h3{font-family:var(--serif);font-size:1.25rem;font-weight:400;color:var(--forest);margin-bottom:.6rem}
+.principle p{font-size:.88rem;color:var(--sub);line-height:1.7}
+.methode-visual{display:flex;flex-direction:column;gap:1rem}
+.tension-card{background:var(--paper);padding:2rem;border:1px solid var(--rule)}
+.tension-card h4{font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-bottom:1rem}
+.tension-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--rule);font-size:.875rem}
+.tension-row:last-child{border-bottom:none}
+.tension-from{color:var(--sub);font-style:italic}
+.tension-arrow{color:var(--moss);font-size:1rem}
+.tension-to{color:var(--forest);font-weight:500}
+#mentorat{background:var(--paper);padding:var(--section) var(--pad)}
+.mentor-types{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;background:var(--rule);margin-top:3rem;border:1.5px solid var(--rule)}
+.mentor-card{background:var(--paper);padding:2rem 1.5rem}
+.mentor-letter{width:40px;height:40px;background:var(--forest);color:var(--cream);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.2rem;font-weight:300;margin-bottom:1.25rem}
+.mentor-card h3{font-weight:500;font-size:.9rem;color:var(--ink);margin-bottom:.4rem}
+.mentor-card .mentor-role{font-size:.78rem;color:var(--moss);font-style:italic;margin-bottom:.75rem;display:block}
+.mentor-card p{font-size:.82rem;color:var(--sub);line-height:1.6}
+.seq-rail{display:flex;gap:0;border:1px solid var(--rule)}
+.seq-item{flex:1;padding:1.25rem 1rem;border-right:1px solid var(--rule);text-align:center}
+.seq-item:last-child{border-right:none}
+.seq-num{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--sub);display:block;margin-bottom:.35rem}
+.seq-type{font-family:var(--serif);font-size:.95rem;font-weight:400;color:var(--forest);display:block;margin-bottom:.25rem}
+.seq-week{font-size:.72rem;color:var(--sub)}
+#certification{background:var(--cream);padding:var(--section) var(--pad)}
+.cert-grid{display:grid;grid-template-columns:5fr 7fr;gap:6rem;align-items:start}
+.cert-badge{background:var(--forest);color:var(--cream);padding:2.5rem;margin-top:2rem}
+.cert-badge .label{color:var(--sage);margin-bottom:1rem}
+.cert-badge h3{font-family:var(--serif);font-size:1.6rem;font-weight:300;line-height:1.25;margin-bottom:.5rem}
+.cert-badge p{font-size:.85rem;color:rgba(200,222,196,.7);line-height:1.6}
+.cert-details{display:flex;flex-direction:column;gap:1.5rem}
+.cert-row{display:flex;gap:1.5rem;align-items:baseline;padding-bottom:1.5rem;border-bottom:1px solid var(--rule)}
+.cert-row:last-child{border-bottom:none}
+.cert-row-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);min-width:140px;flex-shrink:0}
+.cert-row-value{font-size:.9rem;color:var(--text);line-height:1.6}
+.cert-prudence{margin-top:2rem;padding:1.5rem;background:rgba(154,123,46,.08);border-left:2px solid var(--gold);font-size:.82rem;color:var(--sub);line-height:1.65}
+#evaluation{background:var(--paper);padding:var(--section) var(--pad)}
+.eval-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem}
+.eval-card{padding:2.5rem;border:1px solid var(--rule)}
+.eval-card.accent{background:var(--forest);border-color:var(--forest)}
+.eval-card h3{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--forest);margin-bottom:1.5rem}
+.eval-card.accent h3{color:var(--cream)}
+.eval-item{padding:.9rem 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.eval-item:last-child{border-bottom:1px solid var(--rule)}
+.eval-card.accent .eval-item{border-color:rgba(200,222,196,.15)}
+.eval-item-name{font-size:.875rem;color:var(--text)}
+.eval-card.accent .eval-item-name{color:var(--mist)}
+.eval-item-name strong{font-weight:500;color:var(--ink)}
+.eval-card.accent .eval-item-name strong{color:var(--cream)}
+.eval-item-tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--sub);background:var(--cream);padding:.2rem .5rem;border-radius:1px;white-space:nowrap;flex-shrink:0}
+.eval-card.accent .eval-item-tag{background:rgba(200,222,196,.12);color:var(--sage)}
+.jury-compo{margin-top:3rem;padding:2rem;background:var(--cream);display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.jury-member{text-align:center}
+.jury-member-role{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);display:block;margin-bottom:.4rem}
+.jury-member-desc{font-size:.78rem;color:var(--text);line-height:1.5}
+#format{background:var(--cream);padding:var(--section) var(--pad)}
+.format-grid{display:grid;grid-template-columns:5fr 7fr;gap:6rem}
+.format-sessions{display:flex;flex-direction:column;gap:1.5px;background:var(--rule);margin-top:1.5rem}
+.session-type{background:var(--paper);padding:1.5rem;display:grid;grid-template-columns:100px 1fr;gap:1.5rem;align-items:start}
+.session-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);padding-top:.15rem}
+.session-title{font-weight:500;font-size:.9rem;color:var(--ink);margin-bottom:.3rem}
+.session-desc{font-size:.82rem;color:var(--sub);line-height:1.6}
+.timeline-item{display:grid;grid-template-columns:80px 1fr;gap:1.5rem;padding:1.25rem 0;border-top:1px solid var(--rule);align-items:center}
+.timeline-item:last-child{border-bottom:1px solid var(--rule)}
+.timeline-week{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--sub)}
+.timeline-label{font-size:.875rem;color:var(--text)}
+.timeline-label strong{color:var(--forest);font-weight:500}
+.timeline-label em{color:var(--sub);font-style:italic;font-size:.82rem}
+#admission{background:var(--paper);padding:var(--section) var(--pad)}
+.admission-grid{display:grid;grid-template-columns:5fr 7fr;gap:6rem;margin-top:3rem}
+.step{display:grid;grid-template-columns:48px 1fr;gap:1.5rem;padding:2rem 0;border-top:1px solid var(--rule);align-items:start}
+.step:last-child{border-bottom:1px solid var(--rule)}
+.step-num{width:48px;height:48px;background:var(--forest);color:var(--cream);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.2rem;font-weight:300;flex-shrink:0}
+.step-title{font-weight:500;font-size:.95rem;color:var(--ink);margin-bottom:.4rem}
+.step-desc{font-size:.875rem;color:var(--sub);line-height:1.65}
+.admission-aside{display:flex;flex-direction:column;gap:1.5rem}
+.info-block{padding:1.75rem;background:var(--cream);border:1px solid var(--rule)}
+.info-block h4{font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-bottom:.75rem}
+.info-block p{font-size:.88rem;color:var(--text);line-height:1.65}
+.info-block a{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+#faq{background:var(--cream);padding:var(--section) var(--pad)}
+.faq-grid{display:grid;grid-template-columns:5fr 7fr;gap:6rem}
+details{border-top:1px solid var(--rule)}
+details:last-child{border-bottom:1px solid var(--rule)}
+details summary{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;cursor:pointer;list-style:none;font-weight:500;font-size:.925rem;color:var(--ink);gap:1rem}
+details summary::-webkit-details-marker{display:none}
+.summary-icon{width:20px;height:20px;border:1px solid var(--rule);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.8rem;color:var(--sub);transition:all .2s}
+details[open] .summary-icon{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+details .answer{padding-bottom:1.5rem;font-size:.88rem;color:var(--sub);line-height:1.75;padding-right:2rem}
+details .answer strong{color:var(--text);font-weight:500}
+#cta{background:var(--forest);padding:var(--section) var(--pad);position:relative;overflow:hidden}
+.cta-content{position:relative;z-index:2;text-align:center;max-width:640px;margin:0 auto}
+.cta-content .label{color:var(--sage);margin-bottom:1.5rem}
+.cta-content h2{color:var(--cream);margin-bottom:1.5rem}
+.cta-content p{color:rgba(200,222,196,.7);font-size:1rem;line-height:1.7;margin-bottom:3rem}
+.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+footer{background:var(--ink);padding:3rem var(--pad)}
+.footer-inner{display:grid;grid-template-columns:1fr 2fr;gap:4rem;margin-bottom:3rem}
+.footer-brand .nav-logo-name{color:var(--cream);font-size:1rem}
+.footer-brand .nav-logo-sub{color:var(--sub)}
+.footer-brand p{font-size:.82rem;color:var(--sub);line-height:1.65;margin-top:1rem;max-width:28ch}
+.footer-mentions h4{font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-bottom:1rem}
+.footer-mentions p{font-size:.78rem;color:#555550;line-height:1.7}
+.footer-mentions p+p{margin-top:.75rem}
+.footer-bottom{border-top:1px solid #222220;padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.75rem;color:#444440}
+.footer-bottom a{color:#555550;text-decoration:none;font-size:.75rem}
+.footer-bottom a:hover{color:var(--sub)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .8s cubic-bezier(.16,1,.3,1) both}
+.fade-up-1{animation-delay:.1s}.fade-up-2{animation-delay:.25s}.fade-up-3{animation-delay:.4s}.fade-up-4{animation-delay:.55s}.fade-up-5{animation-delay:.7s}
+@media(max-width:1024px){.intro-grid,.section-header,.programme-intro,.methode-grid,.cert-grid,.format-grid,.admission-grid,.faq-grid{grid-template-columns:1fr;gap:3rem}.intro-aside{position:static}.hero-stats{grid-template-columns:repeat(2,1fr)}.deliverable-list{grid-template-columns:repeat(3,1fr)}.mentor-types{grid-template-columns:repeat(2,1fr)}.jury-compo{grid-template-columns:repeat(3,1fr)}.prerequis{grid-template-columns:1fr}}
+@media(max-width:768px){.nav-links{display:none}.deliverable-list{grid-template-columns:repeat(2,1fr)}.profile-cards{grid-template-columns:1fr}.eval-grid{grid-template-columns:1fr}.jury-compo{grid-template-columns:repeat(2,1fr)}.seq-rail{flex-wrap:wrap}.footer-inner{grid-template-columns:1fr}.footer-bottom{flex-direction:column;text-align:center}}
+@media(max-width:480px){.deliverable-list{grid-template-columns:1fr}.mentor-types{grid-template-columns:1fr}.jury-compo{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-name">Regen School</span>
+      <span class="nav-logo-sub">Entrepreneuriat sous limites planétaires</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#programme">Programme</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#certification">Certification</a></li>
+      <li><a href="#format">Format</a></li>
+      <li><a href="#admission">Admission</a></li>
+      <li><a href="#admission" class="nav-cta">Candidater</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content container">
+    <div class="label hero-label fade-up fade-up-1">Formation Regen School — Entrepreneuriat &amp; Impact</div>
+    <h1 class="display display-xl hero-title fade-up fade-up-2">
+      Piloter un projet<br><em>sous contraintes</em><br>planétaires
+    </h1>
+    <p class="hero-sub fade-up fade-up-3">
+      Une formation intensive de niveau Bac+5 pour transformer une intention entrepreneuriale en projet robuste, finançable et scientifiquement crédible. Du diagnostic initial à la soutenance devant jury.
+    </p>
+    <div class="hero-actions fade-up fade-up-4">
+      <a href="#admission" class="btn-primary">Déposer ma candidature <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#programme" class="btn-ghost">Découvrir le programme</a>
+    </div>
+    <div class="hero-stats fade-up fade-up-5">
+      <div class="hero-stat"><span class="stat-num">12</span><span class="stat-label">Semaines</span></div>
+      <div class="hero-stat"><span class="stat-num">112h</span><span class="stat-label">Face-à-face pédagogique</span></div>
+      <div class="hero-stat"><span class="stat-num">7</span><span class="stat-label">Séances de mentorat</span></div>
+      <div class="hero-stat"><span class="stat-num">5</span><span class="stat-label">Livrables certifiants</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="intro">
+  <div class="container intro-grid">
+    <div class="intro-aside">
+      <div class="label" style="margin-bottom:1.5rem">Notre positionnement</div>
+      <h2 class="display display-md" style="color:var(--forest);margin-bottom:2rem">Pas un incubateur.<br>Une formation de fond.</h2>
+      <div class="intro-aside-note">
+        <p>Regen School prépare à la validation du Bloc de compétences BC03 du RNCP 41354 — niveau 7 (Bac+5), délivré par la Société KLM du Groupe HEMA/ISEAM, sous réserve des conditions officielles de certification.</p>
+      </div>
+      <div class="alt-names" style="margin-top:2.5rem">
+        <div class="label" style="margin-bottom:.75rem">5 titres alternatifs proposés</div>
+        <ol>
+          <li>Piloter un projet sous contraintes planétaires</li>
+          <li>Bâtir une entreprise dans les limites du vivant</li>
+          <li>De l'intention à l'impact — entrepreneuriat rigoureux</li>
+          <li>Concevoir, financer et mesurer un projet à impact</li>
+          <li>Entrepreneur sous contrainte — formation de décideurs</li>
+        </ol>
+      </div>
+    </div>
+    <div class="intro-body">
+      <p>La plupart des formations en entrepreneuriat produisent des Business Plans. Regen School forme des décideurs capables de les défendre.</p>
+      <p>Il existe un écart significatif entre les intentions entrepreneuriales à impact et la solidité analytique des projets qui en résultent. Cet écart coûte cher : en crédibilité, en financement et, souvent, en impact réel.</p>
+      <p>Regen School part de ce constat. La formation articule trois exigences rarement réunies dans un même programme : <strong>rigueur scientifique sur les limites planétaires</strong>, <strong>maîtrise financière et stratégique</strong>, et <strong>confrontation régulière au réel professionnel</strong> — intervenants extérieurs, terrain, simulation de jury.</p>
+      <p>À l'issue des 12 semaines, le participant dispose d'un Business Plan complet, d'une trajectoire d'impact mesurable, d'un modèle financier défendable et d'un Pitch Deck testé devant des professionnels. Ce n'est pas une simulation : c'est le travail réel sur le projet réel du participant.</p>
+      <p>La formation prépare à la validation du Bloc de compétences BC03 du RNCP 41354 — certification de niveau 7. Ce parcours ne garantit pas de résultats entrepreneuriaux spécifiques. Il garantit une montée en compétences documentée et vérifiable.</p>
+    </div>
+  </div>
+</section>
+
+<section id="public">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="label" style="margin-bottom:1rem">Public concerné</div>
+        <h2 class="display display-md" style="color:var(--forest)">À qui s'adresse cette formation</h2>
+      </div>
+      <div>
+        <p style="font-size:1.125rem;color:var(--sub);margin-top:.5rem;line-height:1.7">La formation est ouverte à des profils variés, réunis par une intention commune : structurer un projet économique sérieux, compatible avec les contraintes environnementales de long terme.</p>
+      </div>
+    </div>
+    <div class="profile-cards">
+      <div class="profile-card">
+        <svg class="profile-icon" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="6" stroke="#2B5227" stroke-width="1.5"/><path d="M6 30c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="#2B5227" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Porteurs de projet</h3>
+        <p>Vous avez une idée ou un projet early-stage dans les secteurs de la transition. Vous avez besoin de le structurer, de le financer et de tester sa robustesse devant des professionnels.</p>
+      </div>
+      <div class="profile-card">
+        <svg class="profile-icon" viewBox="0 0 36 36" fill="none"><rect x="6" y="10" width="24" height="16" rx="2" stroke="#2B5227" stroke-width="1.5"/><path d="M12 10V8a2 2 0 012-2h8a2 2 0 012 2v2" stroke="#2B5227" stroke-width="1.5"/><path d="M18 18v2M15 18l1.5 2M21 18l-1.5 2" stroke="#2B5227" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Cadres en transition</h3>
+        <p>Vous souhaitez créer votre activité après plusieurs années d'expérience professionnelle. Vous cherchez un programme rigoureux, pas un bootcamp de quelques jours.</p>
+      </div>
+      <div class="profile-card">
+        <svg class="profile-icon" viewBox="0 0 36 36" fill="none"><path d="M18 6l3 9h9l-7.5 5.5 3 9L18 25l-7.5 5.5 3-9L6 15h9l3-9z" stroke="#2B5227" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <h3>Intrapreneurs</h3>
+        <p>Vous pilotez un projet d'innovation interne à fort enjeu. La formation vous dote des outils analytiques, financiers et d'impact pour le rendre défendable devant une direction exigeante.</p>
+      </div>
+      <div class="profile-card">
+        <svg class="profile-icon" viewBox="0 0 36 36" fill="none"><path d="M6 24l8-8 6 6 10-12" stroke="#2B5227" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="10" r="2" stroke="#2B5227" stroke-width="1.5"/></svg>
+        <h3>Profils finance &amp; stratégie</h3>
+        <p>Vous maîtrisez les outils de gestion mais souhaitez les appliquer à des projets à impact, en intégrant les contraintes environnementales et les critères des investisseurs spécialisés.</p>
+      </div>
+    </div>
+    <div class="prerequis">
+      <div class="prereq-item"><h4>Prérequis académiques</h4><p>Niveau Bac+4 (niveau 6) ou niveau Bac+3 (niveau 5) avec au minimum trois ans d'expérience professionnelle. Vérification lors de l'entretien de sélection.</p></div>
+      <div class="prereq-item"><h4>Prérequis pratiques</h4><p>Disposer d'un projet entrepreneurial identifié — même en phase d'hypothèse — sur lequel travailler pendant toute la durée de la formation. Aucun secteur n'est exclu a priori.</p></div>
+      <div class="prereq-item"><h4>Disponibilité</h4><p>15 à 18 heures par semaine (soirées + samedis). Format compatible avec une activité professionnelle à temps plein.</p></div>
+      <div class="prereq-item"><h4>Effectif</h4><p>12 à 16 participants par promotion. Ce plafond garantit la qualité des feedbacks individuels et la pertinence des simulations pair-à-pair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="livrables">
+  <div class="hero-texture"></div>
+  <div class="container">
+    <div class="livrables-header">
+      <div class="label">Ce que vous allez construire</div>
+      <h2 class="display display-lg">Cinq livrables professionnels.<br>Un projet défendable.</h2>
+      <p>Chaque livrable est construit progressivement, sur projet réel, avec des retours formatifs réguliers. Le dossier complet est soumis à un jury de professionnels dans le cadre de l'épreuve sommative officielle.</p>
+    </div>
+    <div class="deliverable-list">
+      <div class="deliverable-item"><span class="deliverable-num">01</span><h3>Business Plan complet</h3><p>60 à 80 pages. Marché sourcé, modèle économique, projections financières sur 3 ans, analyse des risques, propriété intellectuelle.</p></div>
+      <div class="deliverable-item"><span class="deliverable-num">02</span><h3>Pitch Deck investisseur</h3><p>14 slides structurées selon les standards des fonds à impact. Testé devant des intervenants professionnels réels en cours de formation.</p></div>
+      <div class="deliverable-item"><span class="deliverable-num">03</span><h3>Modèle financier</h3><p>Compte de résultats prévisionnel, 3 scénarios, analyse de sensibilité, métriques investisseurs (CAC, LTV, burn rate, runway).</p></div>
+      <div class="deliverable-item"><span class="deliverable-num">04</span><h3>Trajectoire d'impact</h3><p>Théorie du changement formalisée, 5 indicateurs IRIS+ mesurables, contrefactuel explicite, effets rebond identifiés.</p></div>
+      <div class="deliverable-item"><span class="deliverable-num">05</span><h3>Roadmap stratégique</h3><p>Plan opérationnel 12 mois avec jalons, conditions go/no-go, OKR trimestriels et plan de financement séquencé.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="programme">
+  <div class="container">
+    <div class="programme-intro">
+      <div>
+        <div class="label" style="margin-bottom:1rem">Architecture du programme</div>
+        <h2 class="display display-md" style="color:var(--forest)">Quatre phases.<br>Une progression.</h2>
+      </div>
+      <div>
+        <p style="font-size:1.125rem;color:var(--sub);margin-top:.5rem;line-height:1.7">Le programme est structuré en quatre spirales de compétences progressives. Chaque phase produit des livrables intermédiaires qui alimentent directement le dossier final.</p>
+      </div>
+    </div>
+    <div>
+      <div class="phase"><div class="phase-meta"><span class="phase-tag">Phase 1</span><span class="phase-weeks">S1 – S3</span></div><div class="phase-body"><div class="phase-name">CLARIFIER — Poser des fondations analytiques solides</div><p class="phase-desc">Évaluer son projet avec rigueur, mobiliser les données scientifiques sur les limites planétaires, construire une segmentation de marché fondée sur des comportements observables, formaliser la théorie du changement. L'objectif est de remplacer les intuitions par des hypothèses documentées et testables.</p><div class="phase-modules"><span class="module-tag">M0 — Diagnostic</span><span class="module-tag">M1 — Ancrage scientifique</span><span class="module-tag">M2 — Analyse de marché</span><span class="module-tag">M3 — Modèle d'impact</span></div></div></div>
+      <div class="phase"><div class="phase-meta"><span class="phase-tag">Phase 2</span><span class="phase-weeks">S4 – S7</span></div><div class="phase-body"><div class="phase-name">CONSTRUIRE — Architecturer et modéliser</div><p class="phase-desc">Concevoir un business model cohérent avec la proposition de valeur et les contraintes environnementales. Modéliser les finances sur 3 scénarios. Élaborer une stratégie de financement réaliste. Structurer les risques, protéger les actifs immatériels, concevoir la gouvernance. Confrontation à des intervenants professionnels réels en semaine 6.</p><div class="phase-modules"><span class="module-tag">M4 — Business model</span><span class="module-tag">M5 — Modélisation financière</span><span class="module-tag">M6 — Financement à impact</span><span class="module-tag">M7 — Risques &amp; PI</span></div></div></div>
+      <div class="phase"><div class="phase-meta"><span class="phase-tag">Phase 3</span><span class="phase-weeks">S8 – S9</span></div><div class="phase-body"><div class="phase-name">VALIDER — Confronter au terrain et réviser</div><p class="phase-desc">Conduire une phase de terrain autonome (minimum 8 entretiens documentés). Réviser les hypothèses à la lumière des retours. Documenter les pivots. Assembler la première version complète du Business Plan et construire la roadmap opérationnelle.</p><div class="phase-modules"><span class="module-tag">M8 — Terrain &amp; itération</span><span class="module-tag">M9 — Roadmap stratégique</span></div></div></div>
+      <div class="phase"><div class="phase-meta"><span class="phase-tag">Phase 4</span><span class="phase-weeks">S10 – S12</span></div><div class="phase-body"><div class="phase-name">DÉFENDRE — Pitcher, ajuster, certifier</div><p class="phase-desc">Construire le Pitch Deck comme synthèse des modules précédents. Simuler la soutenance en conditions réelles (jury de 3, enregistrement vidéo, feedback individuel). Déposer le dossier complet. Se présenter au Demo Day devant un jury de 5 professionnels pour l'épreuve sommative officielle.</p><div class="phase-modules"><span class="module-tag">M10 — Pitch Deck</span><span class="module-tag">M11 — Simulation soutenance</span><span class="module-tag">M12 — Demo Day</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="container methode-grid">
+    <div>
+      <div class="label" style="margin-bottom:1rem">Méthode pédagogique</div>
+      <h2 class="display display-md" style="color:var(--forest)">Apprendre par le projet. Être challengé par le réel.</h2>
+      <div class="methode-principles">
+        <div class="principle"><span class="principle-num">01</span><h3>Le projet réel comme fil conducteur</h3><p>Tous les exercices, livrables et simulations portent sur le projet du participant. Il n'y a pas de cas fictif. Chaque module produit une section du Business Plan final.</p></div>
+        <div class="principle"><span class="principle-num">02</span><h3>Le sourçage comme exigence structurelle</h3><p>Toute affirmation non sourcée est interrompue lors des présentations. Cette règle, introduite dès la semaine 2, installe le niveau d'exigence analytique du programme pour toute la durée du parcours.</p></div>
+        <div class="principle"><span class="principle-num">03</span><h3>La confrontation au réel professionnel</h3><p>Six situations de confrontation à des professionnels réels structurent le parcours : due diligence ESG simulée, pitch devant investisseurs, terrain autonome, mentorat individuel, simulation de jury filmée, Demo Day officiel.</p></div>
+        <div class="principle"><span class="principle-num">04</span><h3>La rigueur scientifique appliquée au projet</h3><p>Les projets sont challengés sur leur crédibilité écologique à l'aide de la grille ASCOR (Attribution, Scalabilité, Contrefactualité, Observabilité, Réfutabilité). Un impact non démontré est requalifié en intention non vérifiée.</p></div>
+      </div>
+    </div>
+    <div class="methode-visual">
+      <div class="tension-card">
+        <h4>Ce que la formation transforme</h4>
+        <div class="tension-row"><span class="tension-from">Intuition</span><span class="tension-arrow">→</span><span class="tension-to">Hypothèse testable</span></div>
+        <div class="tension-row"><span class="tension-from">Affirmation de marché</span><span class="tension-arrow">→</span><span class="tension-to">Donnée sourcée</span></div>
+        <div class="tension-row"><span class="tension-from">Intention d'impact</span><span class="tension-arrow">→</span><span class="tension-to">KPI mesurable</span></div>
+        <div class="tension-row"><span class="tension-from">Modèle bancal</span><span class="tension-arrow">→</span><span class="tension-to">Projections défendables</span></div>
+        <div class="tension-row"><span class="tension-from">Pitch approximatif</span><span class="tension-arrow">→</span><span class="tension-to">Soutenance maîtrisée</span></div>
+        <div class="tension-row"><span class="tension-from">Greenwashing latent</span><span class="tension-arrow">→</span><span class="tension-to">Impact attesté</span></div>
+      </div>
+      <div class="tension-card">
+        <h4>Les six confrontations au réel</h4>
+        <div class="tension-row"><span class="tension-from" style="min-width:80px">Semaine 1</span><span class="tension-to" style="font-size:.85rem">Stress-test initial devant les pairs</span></div>
+        <div class="tension-row"><span class="tension-from" style="min-width:80px">Semaine 2</span><span class="tension-to" style="font-size:.85rem">Protocole "carton rouge" en direct</span></div>
+        <div class="tension-row"><span class="tension-from" style="min-width:80px">Semaine 6</span><span class="tension-to" style="font-size:.85rem">Pitch devant investisseurs réels</span></div>
+        <div class="tension-row"><span class="tension-from" style="min-width:80px">S7 – S9</span><span class="tension-to" style="font-size:.85rem">Phase terrain autonome (8+ entretiens)</span></div>
+        <div class="tension-row"><span class="tension-from" style="min-width:80px">Semaine 11</span><span class="tension-to" style="font-size:.85rem">Simulation filmée — feedback vidéo individuel</span></div>
+        <div class="tension-row"><span class="tension-from" style="min-width:80px">Semaine 12</span><span class="tension-to" style="font-size:.85rem">Demo Day — jury officiel</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mentorat">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="label" style="margin-bottom:1rem">Mentorat et intervenants</div>
+        <h2 class="display display-md" style="color:var(--forest)">7 séances. 4 types de mentors.</h2>
+      </div>
+      <div style="margin-top:.5rem">
+        <p style="font-size:1rem;color:var(--sub);line-height:1.7">Le mentorat est une composante formelle de la formation, intégrée dans le volume horaire officiel. Chaque séance produit un compte-rendu standardisé, signé par le mentor, versé au dossier de certification.</p>
+      </div>
+    </div>
+    <div class="mentor-types">
+      <div class="mentor-card"><div class="mentor-letter">A</div><h3>Fondateur impact</h3><span class="mentor-role">Entrepreneur expérimenté</span><p>A créé et développé une entreprise à impact (CA &gt; 1 M€ ou levée réalisée). Challenge le réalisme opérationnel, identifie les angles morts, partage les erreurs évitables.</p></div>
+      <div class="mentor-card"><div class="mentor-letter">B</div><h3>Investisseur</h3><span class="mentor-role">Partner ou Principal de fonds</span><p>A instruit et refusé des dossiers. Évalue l'investissabilité du projet selon les critères réels des fonds à impact. Identifie les red flags financiers et de gouvernance.</p></div>
+      <div class="mentor-card"><div class="mentor-letter">C</div><h3>Expert sectoriel</h3><span class="mentor-role">Spécialiste du secteur du participant</span><p>Connaissance fine des contraintes sectorielles, des acteurs clés et de la réglementation. Facilite les contacts terrain et valide la lecture des tendances de marché.</p></div>
+      <div class="mentor-card"><div class="mentor-letter">D</div><h3>Scientifique / Transition</h3><span class="mentor-role">Expert limites planétaires</span><p>Chercheur ou expert reconnu sur les questions de transition. Valide la crédibilité écologique du projet, challenge les claims d'impact, identifie les effets rebond potentiels.</p></div>
+    </div>
+    <div style="margin-top:3rem">
+      <div class="label" style="margin:.5rem 0 1rem">Séquence des 7 séances</div>
+      <div class="seq-rail">
+        <div class="seq-item"><span class="seq-num">MEN-1</span><span class="seq-type">Scientifique</span><span class="seq-week">S1–S2</span></div>
+        <div class="seq-item"><span class="seq-num">MEN-2</span><span class="seq-type">Sectoriel</span><span class="seq-week">S3–S4</span></div>
+        <div class="seq-item"><span class="seq-num">MEN-3</span><span class="seq-type">Investisseur</span><span class="seq-week">S5</span></div>
+        <div class="seq-item"><span class="seq-num">MEN-4</span><span class="seq-type">Fondateur</span><span class="seq-week">S6–S7</span></div>
+        <div class="seq-item"><span class="seq-num">MEN-5</span><span class="seq-type">Sc. / Sectoriel</span><span class="seq-week">S8–S9</span></div>
+        <div class="seq-item"><span class="seq-num">MEN-6</span><span class="seq-type">Investisseur</span><span class="seq-week">S10</span></div>
+        <div class="seq-item" style="background:var(--pale)"><span class="seq-num">MEN-7</span><span class="seq-type" style="color:var(--forest);font-weight:500">Fondateur + Invest.</span><span class="seq-week" style="color:var(--moss)">S11 — Jalon J4</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certification">
+  <div class="container cert-grid">
+    <div>
+      <div class="label" style="margin-bottom:1rem">Certification visée</div>
+      <h2 class="display display-md" style="color:var(--forest)">Un bloc de compétences de niveau 7.</h2>
+      <p style="color:var(--sub);font-size:1rem;margin-top:1rem;max-width:42ch;line-height:1.7">La formation prépare à la validation d'un bloc de compétences inscrit au Répertoire National des Certifications Professionnelles. Ce qui suit décrit le cadre réglementaire avec précision.</p>
+      <div class="cert-badge">
+        <div class="label">Certification visée</div>
+        <h3>RNCP 41354 — Bloc BC03</h3>
+        <p>Manager du développement de projets transversaux et innovants<br>Piloter et/ou coordonner des projets transversaux et/ou innovants</p>
+      </div>
+      <div class="cert-prudence">
+        <strong style="color:var(--gold);font-size:.8rem;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase">Note de prudence</strong><br><br>
+        La formation prépare à la validation du Bloc BC03 du RNCP 41354, sous réserve des conditions officielles définies avec le certificateur (Société KLM du Groupe HEMA/ISEAM). Le programme est susceptible d'ajustements mineurs. La validation du bloc est soumise aux résultats de l'épreuve sommative et à la décision du jury. Aucune garantie de résultat professionnel ou de levée de fonds n'est associée à cette formation.
+      </div>
+    </div>
+    <div class="cert-details">
+      <div class="cert-row"><span class="cert-row-label">Certification</span><span class="cert-row-value">RNCP 41354 — Manager du développement de projets transversaux et innovants</span></div>
+      <div class="cert-row"><span class="cert-row-label">Bloc préparé</span><span class="cert-row-value">BC03 — Piloter et/ou coordonner des projets transversaux et/ou innovants à dominante organisationnelle, marketing et commerciale</span></div>
+      <div class="cert-row"><span class="cert-row-label">Certificateur</span><span class="cert-row-value">Société KLM du Groupe HEMA/ISEAM</span></div>
+      <div class="cert-row"><span class="cert-row-label">Niveau</span><span class="cert-row-value">Niveau 7 — Cadre européen des certifications (équivalent Bac+5)</span></div>
+      <div class="cert-row"><span class="cert-row-label">Compétences couvertes</span><span class="cert-row-value">13 compétences attestées du BC03 : études d'opportunité, analyse de marchés, business plan, modélisation financière, gestion des risques, propriété intellectuelle, pilotage par indicateurs, partenariats stratégiques, communication projet.</span></div>
+      <div class="cert-row"><span class="cert-row-label">Épreuve sommative</span><span class="cert-row-value">Soutenance individuelle (40 min) devant jury de 5 professionnels — Business Plan + Pitch Deck + Roadmap déposés J-5</span></div>
+      <div class="cert-row"><span class="cert-row-label">Décision</span><span class="cert-row-value">Validation BC03 / Ajournement avec plan de rattrapage / Validation avec mention (note ≥ 3,5/4)</span></div>
+      <div class="cert-row"><span class="cert-row-label">Financement</span><span class="cert-row-value">Plusieurs dispositifs peuvent financer la formation professionnelle (CPF, OPCO, plan de développement des compétences). Regen School ne garantit pas l'éligibilité à un dispositif spécifique. Rapprochez-vous de votre conseiller en évolution professionnelle.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="evaluation">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="label" style="margin-bottom:1rem">Dispositif d'évaluation</div>
+        <h2 class="display display-md" style="color:var(--forest)">Une épreuve unique. Un dossier complet.</h2>
+      </div>
+      <div style="margin-top:.5rem">
+        <p style="font-size:1rem;color:var(--sub);line-height:1.7">L'évaluation est construite tout au long du parcours par quatre jalons formels et une épreuve sommative officielle : le Demo Day.</p>
+      </div>
+    </div>
+    <div class="eval-grid">
+      <div class="eval-card">
+        <h3>Évaluation formative — 4 jalons</h3>
+        <div>
+          <div class="eval-item"><span class="eval-item-name"><strong>Jalon J0</strong> — Sem. 1 — Fiche de positionnement</span><span class="eval-item-tag">Constitutif</span></div>
+          <div class="eval-item"><span class="eval-item-name"><strong>Jalon J1</strong> — Sem. 3–4 — Marché + modèle d'impact</span><span class="eval-item-tag">Seuil 2/4</span></div>
+          <div class="eval-item"><span class="eval-item-name"><strong>Jalon J2</strong> — Sem. 6 — Business model + finances</span><span class="eval-item-tag">Seuil 2,5/4</span></div>
+          <div class="eval-item"><span class="eval-item-name"><strong>Jalon J3</strong> — Sem. 9 — Terrain + BP v1 + Roadmap</span><span class="eval-item-tag">Seuil 3/4</span></div>
+          <div class="eval-item"><span class="eval-item-name"><strong>Jalon J4</strong> — Sem. 11 — Dossier complet + simulation</span><span class="eval-item-tag">Seuil 3,5/4</span></div>
+        </div>
+      </div>
+      <div class="eval-card accent">
+        <h3>Demo Day — Épreuve sommative</h3>
+        <div>
+          <div class="eval-item"><span class="eval-item-name"><strong>Business Plan</strong> — 60 à 80 pages + annexes</span><span class="eval-item-tag">Livrable écrit</span></div>
+          <div class="eval-item"><span class="eval-item-name"><strong>Pitch Deck</strong> — 14 slides cohérentes avec le BP</span><span class="eval-item-tag">Support</span></div>
+          <div class="eval-item"><span class="eval-item-name"><strong>Présentation</strong> — 15 min sans notes</span><span class="eval-item-tag">Oral</span></div>
+          <div class="eval-item"><span class="eval-item-name"><strong>Questions jury</strong> — 20 min — 5 membres</span><span class="eval-item-tag">Défense</span></div>
+          <div class="eval-item"><span class="eval-item-name"><strong>Validation</strong> — 20 critères pondérés sur 4</span><span class="eval-item-tag">Seuil 2,5/4</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="jury-compo">
+      <div class="jury-member"><span class="jury-member-role">J1</span><span class="jury-member-desc">Représentant HEMA/ISEAM<br><em style="font-size:.72rem;color:var(--sub)">Décision de certification</em></span></div>
+      <div class="jury-member"><span class="jury-member-role">J2</span><span class="jury-member-desc">Investisseur à impact<br><em style="font-size:.72rem;color:var(--sub)">Fonds spécialisé</em></span></div>
+      <div class="jury-member"><span class="jury-member-role">J3</span><span class="jury-member-desc">Expert ESG senior<br><em style="font-size:.72rem;color:var(--sub)">Analyse d'impact</em></span></div>
+      <div class="jury-member"><span class="jury-member-role">J4</span><span class="jury-member-desc">Entrepreneur fondateur<br><em style="font-size:.72rem;color:var(--sub)">Expérience opérationnelle</em></span></div>
+      <div class="jury-member"><span class="jury-member-role">J5</span><span class="jury-member-desc">Expert sectoriel<br><em style="font-size:.72rem;color:var(--sub)">Ou scientifique</em></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="format">
+  <div class="container format-grid">
+    <div>
+      <div class="label" style="margin-bottom:1rem">Format et calendrier</div>
+      <h2 class="display display-md" style="color:var(--forest)">12 semaines. Compatible avec votre activité.</h2>
+      <p style="color:var(--sub);font-size:1rem;margin-top:1rem;line-height:1.7">La formation est conçue pour des professionnels en activité. Le rythme est soutenu mais prévisible : deux soirées par semaine et un samedi tous les quinze jours en moyenne.</p>
+      <div class="format-sessions">
+        <div class="session-type"><span class="session-label">Soirées</span><div><div class="session-title">Mardi et jeudi — 18h30 à 21h30</div><p class="session-desc">Format de base. ~14 soirées sur 12 semaines. Certaines en distanciel synchrone possible (modules d'apport conceptuel).</p></div></div>
+        <div class="session-type"><span class="session-label">Journées</span><div><div class="session-title">Samedi — 8h30 à 17h30</div><p class="session-desc">6 journées intensives (sem. 2, 4, 5, 6, 9, 11). Sprints de construction, simulations, intervenants. Présentiel obligatoire.</p></div></div>
+        <div class="session-type"><span class="session-label">Bootcamp</span><div><div class="session-title">Semaine 1 — Samedi inaugural</div><p class="session-desc">Journée de diagnostic, positionnement et cohésion de promotion. Présentiel obligatoire.</p></div></div>
+        <div class="session-type"><span class="session-label">Demo Day</span><div><div class="session-title">Semaine 12 — Épreuve officielle</div><p class="session-desc">Journée de soutenance devant jury. Présentiel obligatoire. Networking avec jurés et mentors.</p></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="label" style="margin-bottom:1rem">Jalons clés</div>
+      <div>
+        <div class="timeline-item"><span class="timeline-week">Sem. 1</span><span class="timeline-label"><strong>Bootcamp inaugural</strong> — Diagnostic, hypothèse centrale, contrat d'engagement</span></div>
+        <div class="timeline-item"><span class="timeline-week">Sem. 3–4</span><span class="timeline-label"><strong>Jalon J1</strong> — <em>Analyse de marché + modèle d'impact validés</em></span></div>
+        <div class="timeline-item"><span class="timeline-week">Sem. 6</span><span class="timeline-label"><strong>Pitch devant investisseurs</strong> — Confrontation réelle + Jalon J2</span></div>
+        <div class="timeline-item"><span class="timeline-week">Sem. 8–9</span><span class="timeline-label"><strong>Phase terrain</strong> — <em>8 entretiens minimum documentés + Learning Board</em></span></div>
+        <div class="timeline-item"><span class="timeline-week">Sem. 9</span><span class="timeline-label"><strong>Jalon J3</strong> — Business Plan v1 complet + Roadmap 12 mois</span></div>
+        <div class="timeline-item"><span class="timeline-week">Sem. 11</span><span class="timeline-label"><strong>Jalon J4</strong> — <em>Dossier déposé, simulation filmée, feedback individuel</em></span></div>
+        <div class="timeline-item"><span class="timeline-week">Sem. 12</span><span class="timeline-label"><strong>Demo Day</strong> — Épreuve sommative officielle — Certification BC03</span></div>
+      </div>
+      <div style="margin-top:2rem;padding:1.5rem;background:var(--paper);border:1px solid var(--rule)">
+        <div class="label" style="margin-bottom:.75rem">Volume horaire</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem">
+          <div style="display:flex;justify-content:space-between;font-size:.875rem;padding:.4rem 0;border-bottom:1px solid var(--rule)"><span style="color:var(--sub)">Face-à-face pédagogique</span><strong style="color:var(--ink)">112 heures</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:.875rem;padding:.4rem 0;border-bottom:1px solid var(--rule)"><span style="color:var(--sub)">Travail encadré hors session</span><strong style="color:var(--ink)">~90 heures</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:.875rem;padding:.4rem 0"><span style="color:var(--sub)">Volume total</span><strong style="color:var(--forest)">~202 heures</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="admission">
+  <div class="container">
+    <div class="label" style="margin-bottom:1rem">Candidature et admission</div>
+    <h2 class="display display-md" style="color:var(--forest);margin-bottom:1rem">Comment candidater</h2>
+    <p style="color:var(--sub);max-width:60ch;margin-bottom:4rem;font-size:1rem;line-height:1.7">Le processus de sélection est conçu pour évaluer la pertinence de la formation par rapport à votre projet et votre profil.</p>
+    <div class="admission-grid">
+      <div>
+        <div class="step"><div class="step-num">1</div><div><div class="step-title">Dépôt du dossier de candidature</div><p class="step-desc">CV, description du projet (1 page), lettre de motivation (1 page). L'état du projet au moment de la candidature n'est pas éliminatoire — il sert à calibrer l'accompagnement.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><div class="step-title">Entretien individuel de sélection</div><p class="step-desc">45 minutes avec un responsable pédagogique. L'objectif est de vérifier l'adéquation entre le projet, le profil et les exigences de la formation.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><div class="step-title">Notification et confirmation</div><p class="step-desc">Décision communiquée sous 10 jours ouvrés après l'entretien. En cas d'admission, confirmation par signature de la convention de formation.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div><div class="step-title">Accès au bootcamp inaugural</div><p class="step-desc">Ressources préparatoires envoyées 2 semaines avant le démarrage. Le bootcamp (semaine 1) marque le début officiel de la formation.</p></div></div>
+      </div>
+      <div class="admission-aside">
+        <div class="info-block"><h4>Prochaine session</h4><p>Les dates de la prochaine promotion seront communiquées prochainement. Pour être informé(e) en priorité, déposez une candidature de pré-inscription via le formulaire ci-dessous.</p></div>
+        <div class="info-block"><h4>Accessibilité — Situation de handicap</h4><p>Regen School s'engage à étudier toute demande d'adaptation pédagogique ou d'aménagement de l'épreuve liée à une situation de handicap. Contactez le référent handicap dès la candidature. Contact : <a href="mailto:accessibilite@regenSchool.fr">accessibilite@regenSchool.fr</a></p></div>
+        <div class="info-block"><h4>Financement de la formation</h4><p>Plusieurs dispositifs peuvent financer tout ou partie de la formation professionnelle (CPF, OPCO, plan de développement des compétences). Regen School ne garantit pas l'éligibilité à un dispositif spécifique. Rapprochez-vous de votre conseiller en évolution professionnelle ou de votre OPCO.</p></div>
+        <div class="info-block"><h4>Formation et certification — distinction</h4><p>Regen School est un organisme de formation. La validation du Bloc BC03 est décidée par le certificateur (Société KLM du Groupe HEMA/ISEAM) sur la base des résultats à l'épreuve sommative. La formation prépare à cette épreuve — elle ne la remplace pas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container faq-grid">
+    <div>
+      <div class="label" style="margin-bottom:1rem">Questions fréquentes</div>
+      <h2 class="display display-md" style="color:var(--forest)">Ce qu'on nous demande souvent.</h2>
+    </div>
+    <div style="margin-top:1.5rem">
+      <details><summary>Faut-il avoir un projet déjà avancé pour candidater ?<span class="summary-icon">+</span></summary><div class="answer">Non. La formation accueille des participants à des stades de maturité différents, de l'idéation à l'early-stage. Le bootcamp inaugural permet de positionner chaque participant sur une grille de maturité et d'adapter l'accompagnement. Ce qui est nécessaire : avoir une intention entrepreneuriale identifiée et être prêt à la questionner rigoureusement.</div></details>
+      <details><summary>La formation garantit-elle une levée de fonds ?<span class="summary-icon">+</span></summary><div class="answer"><strong>Non.</strong> Regen School ne garantit aucun résultat entrepreneurial spécifique. Elle forme des compétences documentées et testées : analyse de marché, modélisation financière, pilotage par indicateurs, communication à des partenaires financiers. Ces compétences renforcent la solidité d'un projet — elles ne substituent pas aux conditions de marché et aux décisions des investisseurs.</div></details>
+      <details><summary>Qu'est-ce que le Bloc BC03 du RNCP 41354 ?<span class="summary-icon">+</span></summary><div class="answer">Le Bloc de compétences BC03 est une unité autonome du RNCP 41354 (Manager du développement de projets transversaux et innovants), certification de niveau 7 (Bac+5). Il atteste de 13 compétences liées au pilotage et à la coordination de projets innovants : étude de marché, business plan, modélisation financière, gestion des risques, propriété intellectuelle, indicateurs de performance. La validation est soumise à l'épreuve sommative et à la décision du jury certificateur.</div></details>
+      <details><summary>Comment est organisée la phase de terrain (semaines 8–9) ?<span class="summary-icon">+</span></summary><div class="answer">La phase terrain est une période d'autonomie encadrée. Le participant conduit au minimum 8 entretiens documentés (clients potentiels, partenaires, experts du secteur) à partir d'un protocole appris en M8. Un formateur référent reste disponible en asynchrone. À son retour, le participant présente ses résultats lors d'un "Learning Board" collectif — y compris les hypothèses infirmées, qui ne sont pas pénalisées.</div></details>
+      <details><summary>Quel est le profil des intervenants extérieurs ?<span class="summary-icon">+</span></summary><div class="answer">Les intervenants du module 6 sont des professionnels réels : un investisseur ou partner d'un fonds à impact, un banquier spécialisé dans le financement à impact, et un chargé d'affaires BPI ou Banque des Territoires. Chaque participant dispose d'un pitch réel et d'un retour professionnel sincère. La composition est communiquée aux participants en amont.</div></details>
+      <details><summary>Que se passe-t-il si je n'atteins pas le seuil d'un jalon ?<span class="summary-icon">+</span></summary><div class="answer">Un plan de rattrapage ciblé est mis en place avant le passage à la phase suivante. Les jalons sont des outils de progression, pas des filtres d'exclusion. En revanche, le Jalon J4 (semaine 11) conditionne l'accès au Demo Day : le dossier doit être complet et la simulation de soutenance validée.</div></details>
+      <details><summary>La formation est-elle éligible au CPF ?<span class="summary-icon">+</span></summary><div class="answer">L'éligibilité au Compte Personnel de Formation dépend des conditions définies par France Compétences et peut évoluer. Regen School ne garantit pas l'éligibilité au CPF. Pour connaître vos droits, consultez <strong>moncompteformation.gouv.fr</strong> ou rapprochez-vous de votre conseiller en évolution professionnelle.</div></details>
+      <details><summary>Comment Regen School définit-elle l'impact ?<span class="summary-icon">+</span></summary><div class="answer">L'impact est une notion précise : un changement mesurable, attribuable à l'action du projet et vérifiable dans le temps. Nous distinguons l'impact déclaré (intention) de l'impact démontré (preuve). La formation enseigne à construire des indicateurs mesurables selon des référentiels reconnus (IRIS+, GRI), à documenter la chaîne causale et à identifier les effets rebond potentiels. Un projet qui survend son impact est pénalisé lors de l'évaluation.</div></details>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="hero-texture"></div>
+  <div class="hero-grain"></div>
+  <div class="cta-content">
+    <div class="label">Candidatures ouvertes</div>
+    <h2 class="display display-lg">Prêt(e) à construire un projet défendable ?</h2>
+    <p>Déposez votre candidature. Le processus commence par un échange sur votre projet — pas un test d'admissibilité.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-primary">Déposer ma candidature <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="mailto:contact@regenSchool.fr" class="btn-ghost">Poser une question</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="nav-logo-name">Regen School</span>
+          <span class="nav-logo-sub">Adapter l'économie aux limites planétaires</span>
+        </div>
+        <p>École de management dédiée à la formation de décideurs capables de concevoir des activités économiques compatibles avec les limites planétaires.</p>
+      </div>
+      <div class="footer-mentions">
+        <h4>Mentions légales et conformité</h4>
+        <p>La formation Regen School prépare à la validation du Bloc de compétences BC03 du RNCP 41354 (Manager du développement de projets transversaux et innovants, niveau 7), délivré par la Société KLM du Groupe HEMA/ISEAM, sous réserve des conditions officielles du certificateur. La validation du bloc est soumise aux résultats de l'épreuve sommative officielle (Demo Day) et à la décision souveraine du jury certificateur.</p>
+        <p>Le programme pédagogique est susceptible d'ajustements mineurs entre les sessions. Les informations présentées reflètent le contenu prévu pour la prochaine promotion et peuvent évoluer. Pour toute question sur les modalités officielles de certification, contactez directement la Société KLM du Groupe HEMA/ISEAM.</p>
+        <p>Regen School ne garantit aucun résultat professionnel spécifique (levée de fonds, emploi, chiffre d'affaires) à l'issue de la formation. La distinction entre formation, accompagnement entrepreneurial et certification est maintenue dans l'ensemble des communications.</p>
+        <p>Pour toute demande d'adaptation liée à une situation de handicap : <a href="mailto:accessibilite@regenSchool.fr" style="color:#555550;text-decoration:underline">accessibilite@regenSchool.fr</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Regen School — Organisme de formation professionnelle</p>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap">
+        <a href="#">Mentions légales</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Accessibilité</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.style.boxShadow = window.scrollY > 60 ? '0 2px 20px rgba(0,0,0,0.06)' : 'none';
+}, { passive: true });
+document.querySelectorAll('details').forEach(d => {
+  d.addEventListener('toggle', () => {
+    d.querySelector('.summary-icon').textContent = d.open ? '×' : '+';
+  });
+});
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.phase, .profile-card, .deliverable-item, .mentor-card, .eval-card, .step, .principle, .tension-card, .cert-row, .seq-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(18px)';
+  el.style.transition = 'opacity 0.55s cubic-bezier(.16,1,.3,1), transform 0.55s cubic-bezier(.16,1,.3,1)';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
